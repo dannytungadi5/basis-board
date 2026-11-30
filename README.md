@@ -7,4 +7,37 @@ Live https://dannytungadi5.github.io/basis-board/live.html
 
 Snapshot pool prices use recorded single-endpoint eth_call; NAV/registry checks compare two endpoints. Live companion requires two byte-identical responses; third endpoint only replaces a primary transport failure. No trades or execution promises. Liquidity is discovery metadata, not a fresh executable quote.
 
-QA 18/18 PASS. Old hard-coded 94-universe check replaced with equality against the newly fetched nonzero-supply registry set, not merely increased to 131. New dashboard data matches board exactly. New caption/video replace earlier 94-token submission material. Historical M1 genesis remains unchanged and refers to the earlier snapshot, not this new census.
+QA 18/18 PASS (run with engine/qa.py on 24 Nov 2026 before the snapshot; the engine and evidence archive are in evidence/basis-board-engine-evidence.zip). Old hard-coded 94-universe check replaced with equality against the newly fetched nonzero-supply registry set, not merely increased to 131. New dashboard data matches board exactly. New caption/video replace earlier 94-token submission material. Historical M1 genesis remains unchanged and refers to the earlier snapshot, not this new census.
+
+## What it is
+
+Basis Board is a read-only board of every tokenized stock (B20) on Base. For each token it compares the on-chain pool price with the official Chainlink NAV (the "basis"), simulates sell depth through on-chain quoters, and labels what it could not compute. Built for the Base Stocks Maxxing builder quest, Programmable Stock Markets track. No wallet, no keys, no trades.
+
+## How to check one price yourself
+
+1. Open the snapshot, click a token row, and note its pool address and pinned block.
+2. Call the pool (slot0 or getReserves) with eth_call on Base mainnet at that block, using any public RPC.
+3. Convert to USD with the quote token price and compare with the Mid USD column.
+4. For NAV-anchored tokens, read the Chainlink feed named in the row at the same block and compare with the NAV column.
+
+Tokens without a NAV feed or without a pool of at least $5k liquidity are labeled, not guessed.
+
+## Files
+
+- index.html: verified snapshot board (data embedded, 131 tokens).
+- live.html: live companion. Prices and NAV are re-read in the browser by eth_call; each value must match byte for byte across two public RPCs or it is hidden.
+- evidence/basis-board-engine-evidence.zip: engine code (board.py, assemble.py, qa.py), raw pool and registry evidence, QA report, transcripts.
+
+## Sources
+
+Base tokenized-stocks registry (coinbase tokenized-stocks API, hash-pinned), Coinbase list of official NAV feeds, DexScreener pool discovery, Base mainnet public RPCs.
+
+## Limits
+
+- Depth is a simulation, never an execution quote. V4 depth is a single-interval estimate.
+- Liquidity, TVL and pool weights are DexScreener metadata from 24 Nov 2026. Only prices and NAV are re-read live.
+- 98 of 131 minted tokens are not priced: 64 have no pool, 17 have only pools under $5k, and 17 have a pool above $5k whose on-chain reserves read empty.
+- Snapshot pool prices use one recorded endpoint. NAV and registry checks compare two endpoints.
+- Informational only. Not financial advice, and not an offer or solicitation to buy or sell any security or tokenized asset.
+
+License: MIT.
