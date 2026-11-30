@@ -7,7 +7,7 @@ Live https://dannytungadi5.github.io/basis-board/live.html
 
 Snapshot pool prices use recorded single-endpoint eth_call; NAV/registry checks compare two endpoints. Live companion requires two byte-identical responses; third endpoint only replaces a primary transport failure. No trades or execution promises. Liquidity is discovery metadata, not a fresh executable quote.
 
-QA 18/18 PASS (run with engine/qa.py on 24 Nov 2026 before the snapshot; the engine and evidence archive are in evidence/basis-board-engine-evidence.zip). The QA universe check compares against the newly fetched nonzero-supply registry set (131 tokens) instead of a hard-coded count. The dashboard data matches the board file exactly.
+QA 18/18 PASS (run with engine/qa.py on 24 Nov 2026 before the snapshot; the engine and evidence archive are in evidence/basis-board-engine-evidence.zip; evidence/basis-board-engine-evidence-v2.zip is the same archive with the dashboard embed and board_latest.json updated to match the current index.html, QA 18/18 re-run on it). The QA universe check compares against the newly fetched nonzero-supply registry set (131 tokens) instead of a hard-coded count. The dashboard data matches the board file exactly.
 
 ## What it is
 
