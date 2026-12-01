@@ -1,4 +1,6 @@
-# Basis Board, refreshed 24 Nov 2026
+# Basis Board
+
+Snapshot data refreshed 24 Nov 2026. This README was clarified on 1 Dec 2026; that edit did not refresh the underlying snapshot.
 
 415 registered, 131 minted, 368 pool records scanned, 82 verified and priced on-chain, 33 priced tokens, 13 usable official NAV feeds, 118 without anchor. Snapshot TVL metadata $21,059,570; average absolute basis 0.2259%. Reference block 61649443 at 2026-11-24 11:37:44 UTC. Each token uses its slice block. Registry and discovery refreshed at about 11:36 UTC.
 
@@ -26,7 +28,7 @@ Tokens without a NAV feed or without a pool of at least $5k liquidity are labele
 
 - index.html: verified snapshot board (data embedded, 131 tokens).
 - live.html: live companion. Prices and NAV are re-read in the browser by eth_call; each value must match byte for byte across two public RPCs or it is hidden.
-- evidence/basis-board-engine-evidence.zip: engine code (board.py, assemble.py, qa.py), raw pool and registry evidence, QA report, transcripts.
+- Canonical evidence archive: evidence/basis-board-engine-evidence-v2.zip. It contains the dashboard embed and board_latest.json updated to match index.html, with QA 18/18 re-run. evidence/basis-board-engine-evidence.zip is the earlier archive.
 
 ## Sources
 
